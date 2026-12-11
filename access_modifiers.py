@@ -5,20 +5,18 @@
 class User:
     def __init__(self, username, email, password):
         self.username = username
-        self.__email = email # completely privated 
+        self._email = email # protected... shouldn't read modify the variable attribute data outside the class
         self.password = password  
         
-    def clean_email(self):
-        return self.__email.lower().strip()
+    def get_email(self):
+        return self._email
         
-user1 = User("superman", " suP@Gmail.com", "123")
+user1 = User("superman", "sup@gmail.com", "123")
 
-# The "Consenting Adults Philosophy" to POLICY... 
+# The "Consenting Adults Philosophy" to POLICY... but PROTECTED attribute is recommended for flexibility...
 
-print(user1.clean_email())
-print(user1.__email) # ERROR!! now it's IMPOSSIBLE to access the privated attribute outside the class 
+# Q. How do we read if need arises?
+# A. Using getters and setters
 
-# ACTUALLY... python does name mangling in order to protect the attribute.
+print(user1.get_email()) # getter to read protected attribute data
 
-# PROTECTED : _email (can be accessed outside the class)
-# PRIVATE : __email (canNOT be accessed outside the class)
