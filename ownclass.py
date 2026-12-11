@@ -1,10 +1,10 @@
 class Dog:
-    def __init__(self, name, breed, owner):
+    def __init__(self, name, breed, owner): # self is mainly used to maintain object's individuality... used to access the specific object's attributes inside the class...
         self.name = name
         self.breed = breed
         self.owner = owner # the owner class attributes would be passed here
     
-    def bark(self):
+    def bark(self): # same for all objects
         print("whoof whoof")
         
 class Owner:
@@ -22,7 +22,7 @@ dog1 = Dog("Bruce", "Huskie", owner1) # instance-of-Dog-Class
 # print(dog1.owner) # would return only the memory location... not the actual values...
 print(dog1.owner.name)
 
-owner2 = Owner("Mainak", "Singapore", "0000000000")
+owner2 = Owner("Mainak", "Singapore", "0000000000") # different from dog1
  
 dog2 = Dog("Freya", "GreyHound", owner2) 
 # dog2.bark()
