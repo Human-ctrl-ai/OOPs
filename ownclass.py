@@ -13,5 +13,5 @@ print(dog1.breed)
  
 dog2 = Dog("Freya", "GreyHound") 
 dog2.bark()
-print(dog1.name)
-print(dog1.breed)
+print(dog2.name)
+print(dog2.breed)
