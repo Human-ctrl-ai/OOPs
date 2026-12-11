@@ -17,3 +17,8 @@ user1 = User("superman", " suP@Gmail.com", "123")
 
 print(user1.clean_email())
 print(user1.__email) # ERROR!! now it's IMPOSSIBLE to access the privated attribute outside the class 
+
+# ACTUALLY... python does name mangling in order to protect the attribute.
+
+# PROTECTED : _email (can be accessed outside the class)
+# PRIVATE : __email (canNOT be accessed outside the class)
