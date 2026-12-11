@@ -10,6 +10,9 @@ class User:
         
     def get_email(self):
         return self._email
+    
+    def set_email(self, new_email):
+        self._email = new_email
         
 user1 = User("superman", "sup@gmail.com", "123")
 
@@ -18,5 +21,12 @@ user1 = User("superman", "sup@gmail.com", "123")
 # Q. How do we read if need arises?
 # A. Using getters and setters
 
+print("before update...")
 print(user1.get_email()) # getter to read protected attribute data
+
+# user1._email = "1234567890" # NO!... it's protected
+
+print("after update...")
+user1.set_email("bat@outlook.com")
+print(user1.get_email())
 
