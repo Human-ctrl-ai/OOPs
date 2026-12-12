@@ -2,6 +2,7 @@
 # 1. Traditional approach (JAVA):
 # make the data private and use getters and setters...
 
+from datetime import datetime
 class User:
     def __init__(self, username, email, password):
         self.username = username
@@ -9,9 +10,11 @@ class User:
         self.password = password  
         
     def get_email(self):
+        print(f"Email accessed at {datetime.now()}")
         return self._email
     
     def set_email(self, new_email):
+        print(f"Email changed at {datetime.now()}")
         self._email = new_email
         
 user1 = User("superman", "sup@gmail.com", "123")
@@ -30,3 +33,4 @@ print("after update...")
 user1.set_email("bat@outlook.com")
 print(user1.get_email())
 
+# BUT WHY?? to keep track of every operation... Eg : checking the date and time when the function is being use to read or change the data...
