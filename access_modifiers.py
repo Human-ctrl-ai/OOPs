@@ -12,11 +12,13 @@ class User:
         self._email = email # protected  
         self.password = password 
         
-    @property # getter property
+    @property # getter 
     def email(self):
         print(f"Email accessed at {datetime.now()}")
         return self._email
+    
+    
         
 user1 = User("superman", "sup@gmail.com", "123")
-# user1.email = "this is not an email" # not good.
-print(user1.email) # it looks like that we are accessing the protected email attribute directly but we are accessing the property... now this can be maintained according to necessity 
+user1.email = "this is not an email" # ERROR! this can't be updated without a setter
+print(user1.email)
