@@ -5,15 +5,15 @@
 from datetime import datetime
 class User:
     def __init__(self, username, email, password):
-        self.username = username
-        self._email = email # protected... shouldn't read modify the variable attribute data outside the class
-        self.password = password  
+        self.username = username # can be checked if the username is already taken
+        self._email = email # can be checked if the email is already taken
+        self.password = password # can be checked if the password is valid according to the organization's policy
         
     def get_email(self):
         print(f"Email accessed at {datetime.now()}")
         return self._email
     
-    def set_email(self, new_email):
+    def set_email(self, new_email): # one time validation, code modularity maintained.
         valid_domains = (".com", ".in", ".edu")
         if "@" in new_email and any(domain in new_email for domain in valid_domains):
             print(f"Email changed at {datetime.now()}")
@@ -22,18 +22,8 @@ class User:
         
 user1 = User("superman", "sup@gmail.com", "123")
 
-# The "Consenting Adults Philosophy" to POLICY... but PROTECTED attribute is recommended for flexibility...
-
-# Q. How do we read if need arises?
-# A. Using getters and setters
-
 print("before update...")
-print(user1.get_email()) # getter to read protected attribute data
-
-# user1._email = "1234567890" # NO!... it's protected
+print(user1.get_email()) 
 
 print("after update...")
-user1.set_email("bat@outlook.hehe")
-print(user1.get_email())
-
-# BUT WHY?? to keep track of every operation... Eg : checking the date and time when the function is being use to read or change the data...
+user1.set_email("bat@outlook.hehe") 
